@@ -26,12 +26,12 @@ params:
   linkedin: "https://www.linkedin.com/in/hansol-jang-3b6127b4"
   description: "Hansol Jang, Assistant Professor of Accounting at the National University of Singapore. Research on individual and corporate taxation and financial intermediaries."
   mysite:
-    credit: false        # "Footer credit" box unchecked on the information form
+    credit: false        # "Footer credit" box unchecked on the information form (the site has no footer)
     discovery: true      # "Invisible marker" box checked on the information form
     design:
       source: "reference site"
       reference: "https://katalinatoth.github.io/katalinatoth/"
-      note: "Design quest skipped: the owner supplied a reference site. Owner revisions (Dec 2026): Libre Franklin (self-hosted), near-white page, homepage intro and research page organized like karstenmueller.com/research.html."
+      note: "Design quest skipped: the owner supplied a reference site. Owner revisions (Dec 2026): Libre Franklin (self-hosted), near-white page, NUS Blue #003D7C and NUS Orange #EF7C00, black-and-white portrait, no footer, CV tab opens the PDF, homepage intro and research page organized like karstenmueller.com/research.html."
 
 permalinks:
   research: /research/:contentbasename/
@@ -48,7 +48,7 @@ menus:
       url: /teaching/
       weight: 30
     - name: CV
-      url: /cv/
+      url: /files/cv.pdf
       weight: 40
 
 markup:

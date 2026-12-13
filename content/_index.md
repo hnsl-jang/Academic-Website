@@ -1,4 +1,4 @@
 ---
 title: "Hansol Jang"
 ---
-My research focuses on individual and corporate taxation and financial intermediaries.
+My research focuses on the intersection of individual and corporate taxation and financial intermediaries.

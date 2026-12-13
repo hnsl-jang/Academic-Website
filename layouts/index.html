@@ -4,22 +4,16 @@
     <img class="home-photo" src="{{ site.Params.photo | relURL }}" alt="Portrait of {{ site.Params.name }}, {{ site.Params.institution }}" width="360" height="360" fetchpriority="high">
     <div class="home-info">
       <h1 class="home-name">{{ site.Params.name }}</h1>
-      <p class="position"><strong>{{ site.Params.role }}</strong>, {{ site.Params.department }}, {{ site.Params.institution }}</p>
+      <p class="position"><strong>{{ site.Params.role }}</strong><br>{{ site.Params.department }}<br>{{ site.Params.institution }}</p>
       <div class="research-summary">{{ .Content }}</div>
-      <div class="about-card">
-        <div>
-          <h2>Contact</h2>
-          <p class="contact"><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a><br>{{ delimit site.Params.address "<br>" | safeHTML }}</p>
-        </div>
-        <div>
-          <h2>Profiles</h2>
-          <ul class="home-links">
-            <li><a href="{{ site.Params.nus_profile }}">NUS Faculty Profile</a></li>
-            <li><a href="{{ site.Params.scholar }}">Google Scholar</a></li>
-            <li><a href="{{ site.Params.linkedin }}">LinkedIn</a></li>
-            <li><a href="{{ site.Params.cv | relURL }}">Curriculum Vitae</a></li>
-          </ul>
-        </div>
+      <div class="home-contact">
+        <p class="home-email"><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+        <p class="home-address">{{ delimit (after 1 site.Params.address) ", " }}</p>
+        <ul class="home-links" aria-label="Profiles">
+          <li><a href="{{ site.Params.nus_profile }}">NUS Faculty Profile</a></li>
+          <li><a href="{{ site.Params.scholar }}">Google Scholar</a></li>
+          <li><a href="{{ site.Params.linkedin }}">LinkedIn</a></li>
+        </ul>
       </div>
     </div>
   </div>

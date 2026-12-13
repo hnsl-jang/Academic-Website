@@ -25,13 +25,19 @@
   `publication` (venue, Markdown), `status`, `abstract`, `links`, `tags`
   (used only for See Also scoring), optional `related_*`, `see_also`.
 - `data/cv.yaml`: appointments, education, talks, teaching, service, referee
-  list, awards (CV and Teaching pages).
+  list, awards. Only the Teaching page reads it now (courses); the rest is
+  kept as structured CV data.
 - `data/coauthors.json`: links on co-author names, keyed by exact author string.
 
 ## Pages (owner's requested structure: Home, Research, Teaching, CV)
+- No footer anywhere, by request. The CV menu item links straight to
+  `static/files/cv.pdf`; there is no HTML CV page.
 - Home (`layouts/index.html`): after karstenmueller.com/index.html: square photo,
-  name, bold title with institution, one-sentence research focus
-  (`content/_index.md`), Contact and Profiles blocks (no phone, by request).
+  black-and-white photo (CSS `filter: grayscale`), name with a short NUS
+  Orange rule, title / school / university on three lines, one-sentence
+  research focus (`content/_index.md`), then a hairline, email, office
+  address and pill links to NUS profile, Google Scholar, LinkedIn (no phone,
+  no CV link, by request).
 - Research (`layouts/research/list.html`): organized after
   karstenmueller.com/research.html at the owner's request. Section TOC,
   "Working Papers" then "Publications", descending numbering, co-authors as
@@ -39,18 +45,20 @@
   SSRN and publisher links. Each title opens the paper's own page.
 - Paper page (`layouts/research/single.html`): breadcrumbs, abstract, link
   buttons, automatic See Also (`partials/related_finder.html`), Scholar tags.
-- CV (`layouts/cv/list.html`), Teaching, 404.
+- Teaching, 404.
 - Look: Libre Franklin (self-hosted in `static/fonts/`, OFL), near-white page
-  (#fcfcfb), muted NUS navy accent, NUS orange only for thin active states.
+  (#fcfcfb), NUS Blue #003D7C accent (links, title, 3px strip atop the nav),
+  NUS Orange #EF7C00 only for thin rules (name underline, active nav tab,
+  status pill tint).
 
 ## Rules kept
 - Subpath-safe URLs: `relURL` without a leading slash; `staticrel` shortcode
   for content; `links.url` never begins with `/`.
 - One look for every visitor (no dark mode); palette tokens in `custom.css`
-  (`--color-*`): soft off-white page, muted NUS navy
-  accent, NUS orange only as thin active-state rules.
-- `params.mysite.credit` (false, per the owner's form) gates the footer
-  credit; `params.mysite.discovery` (true) gates the generator meta tag and
+  (`--color-*`): near-white page, NUS Blue accent, NUS Orange only as thin
+  rules (orange text would fail contrast on white).
+- `params.mysite.credit` (false, per the owner's form) is kept but has no
+  effect, since the site has no footer; `params.mysite.discovery` (true) gates the generator meta tag and
   the homepage `Person` JSON-LD.
 - Publication pages emit Google Scholar `citation_*` tags and
   `ScholarlyArticle` JSON-LD (`layouts/partials/scholar_meta.html`).

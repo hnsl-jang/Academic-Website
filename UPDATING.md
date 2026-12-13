@@ -13,7 +13,7 @@ within a couple of minutes. You never need to run anything yourself.
 | Appointments, education, talks, service, referee list, awards, courses | `data/cv.yaml` |
 | Name, title, email, address, NUS / Google Scholar / LinkedIn links | `hugo.yaml` (under `params:`) |
 | Links on co-author names (Research page) | `data/coauthors.json`                       |
-| The downloadable C.V.                | replace `static/files/cv.pdf` (keep the name)   |
+| The C.V. (the CV tab opens this PDF)  | replace `static/files/cv.pdf` (keep the name)   |
 | Your photo                           | replace `static/images/hansol-jang.jpg`         |
 
 ## Add a paper
@@ -66,11 +66,16 @@ remove any entry that points to the wrong person. A name with no entry in
 that file is shown without a link (currently Jinrui Chu and Xiaoyu Xue). Spell each name exactly as it appears in
 the papers' `authors` lists.
 
-## Change the footer credit or hidden marker
+## Change the hidden marker
 
-In `hugo.yaml`, `params.mysite.credit` (footer "Created using" line,
-currently off) and `params.mysite.discovery` (invisible generator tag and
+The site has no footer, so `params.mysite.credit` does nothing. In
+`hugo.yaml`, `params.mysite.discovery` (invisible generator tag and
 search-engine data, currently on).
+
+## Colour photo instead of black and white
+
+Delete `filter: grayscale(1) contrast(1.06);` from the `.home-photo` rule
+in `assets/css/custom.css`.
 
 ## Preview locally (optional)
 
