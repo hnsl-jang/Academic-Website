@@ -47,9 +47,11 @@ menus:
     - name: Teaching
       url: /teaching/
       weight: 30
-    - name: CV
-      url: /files/cv.pdf
-      weight: 40
+    # CV tab hidden for now. To bring it back: remove the "# " from the three
+    # lines below and move hidden/cv.pdf back to static/files/cv.pdf.
+    # - name: CV
+    #   url: /files/cv.pdf
+    #   weight: 40
 
 markup:
   goldmark:

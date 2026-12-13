@@ -13,7 +13,7 @@ within a couple of minutes. You never need to run anything yourself.
 | Appointments, education, talks, service, referee list, awards, courses | `data/cv.yaml` |
 | Name, title, email, address, NUS / Google Scholar / LinkedIn links | `hugo.yaml` (under `params:`) |
 | Links on co-author names (Research page) | `data/coauthors.json`                       |
-| The C.V. (the CV tab opens this PDF)  | replace `static/files/cv.pdf` (keep the name)   |
+| The C.V. (CV tab hidden for now)     | `hidden/cv.pdf`, not published; see "CV tab" below |
 | Your photo                           | replace `static/images/hansol-jang.jpg`         |
 
 ## Add a paper
@@ -72,6 +72,13 @@ the papers' `authors` lists.
 The site has no footer, so `params.mysite.credit` does nothing. In
 `hugo.yaml`, `params.mysite.discovery` (invisible generator tag and
 search-engine data, currently on).
+
+## CV tab (hidden for now)
+
+The site currently has three tabs: Home, Research, Teaching. The CV PDF is
+kept at `hidden/cv.pdf`, which is not published. To bring the tab back, put
+your current CV at `static/files/cv.pdf` and remove the `# ` from the three
+commented CV lines under `menus` in `hugo.yaml`.
 
 ## Hide or show a paper
 

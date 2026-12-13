@@ -29,9 +29,10 @@
   kept as structured CV data.
 - `data/coauthors.json`: links on co-author names, keyed by exact author string.
 
-## Pages (owner's requested structure: Home, Research, Teaching, CV)
-- No footer anywhere, by request. The CV menu item links straight to
-  `static/files/cv.pdf`; there is no HTML CV page.
+## Pages (owner's requested structure: Home, Research, Teaching)
+- No footer anywhere, by request. Tabs: Home, Research, Teaching. The CV tab
+  (a direct link to the PDF) is hidden for now: its menu entry is commented
+  out in `hugo.yaml` and the PDF sits unpublished in `hidden/cv.pdf`.
 - Home (`layouts/index.html`): after karstenmueller.com/index.html: square photo,
   black-and-white photo (CSS `filter: grayscale`), name with a short NUS
   Orange rule, title / school / university on three lines, one-sentence
