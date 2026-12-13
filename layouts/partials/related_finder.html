@@ -5,7 +5,7 @@
 */ -}}
 {{- $page := . -}}
 {{- $owner := site.Params.name -}}
-{{- $pool := where site.RegularPages "Section" "in" (slice "publication" "talk" "software") -}}
+{{- $pool := where site.RegularPages "Section" "in" (slice "research" "talk" "software") -}}
 {{- $picked := slice -}}
 {{- $seen := slice (replaceRE `[^a-z0-9]` "" (lower .Title)) -}}
 {{- $explicit := slice -}}

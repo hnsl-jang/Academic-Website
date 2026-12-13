@@ -1,0 +1,21 @@
+{{- /* One paper in the Research list. Context: dict "page" "n". */ -}}
+{{- $p := .page -}}
+{{- $owner := site.Params.name -}}
+{{- $co := slice }}{{ range $p.Params.authors }}{{ if ne . $owner }}{{ $co = $co | append . }}{{ end }}{{ end -}}
+{{- $slug := path.Base (path.Dir $p.File.Path) -}}
+<article class="paper" id="{{ $slug }}">
+  <h3 class="paper-title"><span class="paper-num">{{ .n }}.</span> <a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+  <div class="paper-meta">
+    {{- if $co }}<span class="paper-authors">with {{ range $i, $a := $co }}{{ if $i }}{{ if eq (add $i 1) (len $co) }}{{ if gt (len $co) 2 }},{{ end }} and {{ else }}, {{ end }}{{ end }}{{ with index site.Data.coauthors $a }}<a href="{{ .url }}">{{ $a }}</a>{{ else }}{{ $a }}{{ end }}{{ end }}</span>{{ else }}<span class="paper-authors">Solo-authored</span>{{ end }}
+    {{- if $p.Params.in_print }}<span class="paper-year">{{ $p.Date.Format "2006" }}</span>{{ end }}
+  </div>
+  {{- if $p.Params.in_print }}{{ with $p.Params.publication }}<div class="paper-venue">{{ . | markdownify }}</div>{{ end }}{{ end }}
+  {{- with $p.Params.status }}<div class="paper-status">{{ . }}{{ with $p.Params.publication }}, {{ . | markdownify }}{{ end }}</div>{{ end }}
+  <div class="paper-links">
+    {{- if $p.Params.abstract }}<button type="button" aria-expanded="false" aria-controls="abs-{{ $slug }}" data-toggle>{{ i18n "abstract" }}</button>{{ end }}
+    <button type="button" aria-expanded="false" aria-controls="bib-{{ $slug }}" data-toggle>BibTeX</button>
+    {{- range $p.Params.links }}<a href="{{ if hasPrefix .url "http" }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}">{{ .name }}</a>{{ end }}
+  </div>
+  {{- with $p.Params.abstract }}<div class="paper-abstract" id="abs-{{ $slug }}" hidden>{{ . | markdownify }}</div>{{ end }}
+  <div class="paper-bibtex" id="bib-{{ $slug }}" hidden><button type="button" class="copy-btn" data-copy>Copy</button><pre>{{ partial "bibtex.html" $p }}</pre></div>
+</article>

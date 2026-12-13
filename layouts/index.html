@@ -1,5 +1,4 @@
 {{ define "main" }}
-{{- $pubs := (where site.RegularPages "Section" "publication") -}}
 <div class="content">
   <header class="hero" id="top">
     <div class="hero-grid">
@@ -9,8 +8,8 @@
         <p class="hero-role">{{ site.Params.role }}</p>
         <p class="hero-affil">{{ site.Params.department }}, {{ site.Params.institution }}</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="{{ site.Params.cv | relURL }}">{{ i18n "btn_cv" }}</a>
-          <a class="btn" href="{{ "bio/" | relURL }}">{{ i18n "btn_bio" }}</a>
+          <a class="btn btn-primary" href="{{ "research/" | relURL }}">Research</a>
+          <a class="btn" href="{{ site.Params.cv | relURL }}">CV (PDF)</a>
           <a class="btn" href="mailto:{{ site.Params.email }}">{{ i18n "btn_email" }}</a>
         </div>
       </div>
@@ -20,45 +19,23 @@
   <section class="section" id="about" aria-labelledby="about-h">
     <h2 class="section-title" id="about-h">About</h2>
     <div class="prose intro">{{ .Content }}</div>
-    <ul class="interests" aria-label="Research areas">
-      {{- range site.Data.research_areas.areas }}
-      <li><a href="#area-{{ .id }}" data-open-area="area-{{ .id }}">{{ .name }}</a></li>
-      {{- end }}
+    <ul class="interests" aria-label="Research interests">
+      {{- range site.Params.interests }}<li><span>{{ . }}</span></li>{{ end }}
     </ul>
-  </section>
-
-  <section class="section" id="research-areas" aria-labelledby="research-areas-h">
-    <h2 class="section-title" id="research-areas-h">Research Areas</h2>
-    {{- range $i, $a := site.Data.research_areas.areas }}
-    {{- $items := slice }}
-    {{- range $pubs.ByDate.Reverse }}{{ $p := . }}{{ range $p.Params.tags }}{{ if in $a.tags . }}{{ $items = $items | append $p }}{{ end }}{{ end }}{{ end }}
-    {{- $items = uniq $items }}
-    {{- $pubFirst := slice }}{{ range $items }}{{ if .Params.in_print }}{{ $pubFirst = $pubFirst | append . }}{{ end }}{{ end }}{{ range $items }}{{ if not .Params.in_print }}{{ $pubFirst = $pubFirst | append . }}{{ end }}{{ end }}
-    <details class="area" id="area-{{ $a.id }}"{{ if eq $i 0 }} open{{ end }}>
-      <summary><span class="area-name">{{ $a.name }}</span><span class="area-count">{{ len $items }} {{ cond (eq (len $items) 1) "paper" "papers" }}</span></summary>
-      <div class="area-body">
-        <p class="area-summary">{{ $a.summary }}</p>
-        <ul class="area-list">
-          {{- range first 5 $pubFirst }}
-          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.status }}<span class="pub-status">{{ . }}</span>{{ end }}
-            <span class="venue">{{ $co := slice }}{{ range .Params.authors }}{{ if ne . site.Params.name }}{{ $co = $co | append . }}{{ end }}{{ end }}{{ with $co }}with {{ delimit . ", " " and " }}{{ end }}{{ if .Params.in_print }}{{ if $co }} &middot; {{ end }}{{ .Params.journal }} ({{ .Date.Format "2006" }}){{ end }}</span></li>
-          {{- end }}
-        </ul>
-        <a class="btn btn-sm" href="{{ "publication/" | relURL }}#area={{ $a.id }}">{{ i18n "view_all" }} {{ len $items }} in {{ $a.name }} &rarr;</a>
-      </div>
-    </details>
-    {{- end }}
   </section>
 
   <section class="section" id="contact" aria-labelledby="contact-h">
     <h2 class="section-title" id="contact-h">Contact</h2>
-    <div class="prose">
-      <p><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a><br>{{ delimit site.Params.address ", " }}</p>
-    </div>
+    <dl class="contact-grid">
+      <div>
+        <dt>Email</dt><dd><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></dd>
+        <dt>Office</dt><dd>{{ delimit site.Params.address "<br>" | safeHTML }}</dd>
+      </div>
+      <div>
+        <dt>Phone</dt><dd><a href="tel:{{ replace site.Params.phone " " "" }}">{{ site.Params.phone }}</a></dd>
+        <dt>Profiles</dt><dd><a href="{{ site.Params.nus_profile }}">NUS faculty profile</a><br><a href="https://orcid.org/{{ site.Params.orcid }}">ORCID</a></dd>
+      </div>
+    </dl>
   </section>
 </div>
-<script>
-document.querySelectorAll('[data-open-area]').forEach(function(a){a.addEventListener('click',function(){var d=document.getElementById(a.dataset.openArea);if(d)d.open=true;});});
-if(location.hash.indexOf('#area-')===0){var d=document.getElementById(location.hash.slice(1));if(d)d.open=true;}
-</script>
 {{ end }}

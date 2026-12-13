@@ -1,17 +1,10 @@
 {{ define "main" }}
 {{- $cv := site.Data.cv -}}
 <div class="content">
-  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="{{ site.Home.RelPermalink }}">Home</a></li><li aria-current="page">{{ .Title }}</li></ol></nav>
   <header class="page-header">
     <h1 class="page-title">{{ .Title }}</h1>
-    <div class="hero-actions"><a class="btn btn-primary" href="{{ site.Params.cv | relURL }}">{{ i18n "btn_cv" }} (PDF)</a></div>
+    <div class="hero-actions"><a class="btn btn-primary" href="{{ site.Params.cv | relURL }}">Download CV (PDF)</a></div>
   </header>
-
-  <section class="section" aria-labelledby="bio-h">
-    <h2 class="section-title" id="bio-h">Biography</h2>
-    <img class="bio-photo" src="{{ site.Params.photo | relURL }}" alt="Portrait of {{ site.Params.name }}, {{ site.Params.institution }}" width="200" height="200" loading="lazy">
-    <div class="prose">{{ .Content }}</div>
-  </section>
 
   <section class="section" aria-labelledby="appt-h">
     <h2 class="section-title" id="appt-h">Academic Appointments</h2>
@@ -25,7 +18,7 @@
 
   <section class="section" aria-labelledby="res-h">
     <h2 class="section-title" id="res-h">Research</h2>
-    {{- $pubs := where site.RegularPages "Section" "publication" }}
+    {{- $pubs := where site.RegularPages "Section" "research" }}
     <h3 class="sub-title">Publications</h3>
     <ol class="paper-list">{{ range (where $pubs "Params.in_print" true).ByDate.Reverse }}<li class="pub-item">{{ partial "citation.html" . }}</li>{{ end }}</ol>
     <h3 class="sub-title">Working Papers</h3>

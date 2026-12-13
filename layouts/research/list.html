@@ -1,0 +1,37 @@
+{{ define "main" }}
+{{- $pages := .Pages -}}
+{{- $wp := sort (where $pages "Params.in_print" "!=" true) "Weight" "asc" -}}
+{{- $pub := (where $pages "Params.in_print" true).ByDate.Reverse -}}
+<div class="content">
+  <h1 class="sr-only">{{ .Title }}</h1>
+  <nav class="toc" aria-label="Research sections">
+    {{ if $wp }}<a href="#working-papers">Working Papers</a>{{ end }}
+    {{ if $pub }}<a href="#publications">Publications</a>{{ end }}
+  </nav>
+  {{- if $wp }}
+  <section aria-labelledby="working-papers">
+    <h2 class="section-heading" id="working-papers">Working Papers</h2>
+    {{- $n := len $wp }}
+    {{- range $i, $p := $wp }}{{ partial "paper_entry.html" (dict "page" $p "n" (sub $n $i)) }}{{ end }}
+  </section>
+  {{- end }}
+  {{- if $pub }}
+  <section aria-labelledby="publications">
+    <h2 class="section-heading" id="publications">Publications</h2>
+    {{- $n := len $pub }}
+    {{- range $i, $p := $pub }}{{ partial "paper_entry.html" (dict "page" $p "n" (sub $n $i)) }}{{ end }}
+  </section>
+  {{- end }}
+</div>
+<script>
+(function(){
+  document.querySelectorAll('[data-toggle]').forEach(function(b){
+    b.addEventListener('click',function(){var el=document.getElementById(b.getAttribute('aria-controls'));var open=b.getAttribute('aria-expanded')!=='true';
+      b.setAttribute('aria-expanded',open?'true':'false');el.hidden=!open;});});
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){var t=b.parentNode.querySelector('pre').textContent;
+      (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1500);},function(){b.textContent='Select and copy';});});});
+  if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t&&t.classList.contains('paper')){var a=t.querySelector('[aria-controls^="abs-"]');if(a)a.click();}}
+})();
+</script>
+{{ end }}

@@ -4,10 +4,8 @@
 
 ## Key pages
 
-- [Bio & C.V.](https://hnsl-jang.github.io/Academic-Website/bio/): biography, appointments, education, presentations, service, awards
-- [Curriculum vitae (PDF)](https://hnsl-jang.github.io/Academic-Website/files/cv.pdf)
-- [Writings](https://hnsl-jang.github.io/Academic-Website/publication/): published articles and working papers, with abstracts
-- [People](https://hnsl-jang.github.io/Academic-Website/authors/): co-authors
+- [Home](https://hnsl-jang.github.io/Academic-Website/): about and contact (hjang@nus.edu.sg)
+- [Research](https://hnsl-jang.github.io/Academic-Website/research/): working papers and publications, with abstracts and BibTeX
 - [Teaching](https://hnsl-jang.github.io/Academic-Website/teaching/)
-- [Contact](https://hnsl-jang.github.io/Academic-Website/contact/): hjang@nus.edu.sg
+- [CV](https://hnsl-jang.github.io/Academic-Website/cv/) and [CV (PDF)](https://hnsl-jang.github.io/Academic-Website/files/cv.pdf)
 - [NUS faculty profile](https://discovery.nus.edu.sg/20465-hansol-jang)

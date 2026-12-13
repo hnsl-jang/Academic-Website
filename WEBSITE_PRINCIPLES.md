@@ -17,34 +17,29 @@
   overrides it.
 
 ## Content model
-- `content/publication/<slug>/index.md`: one folder per paper; folder name
-  is the permanent URL slug (`permalinks: /publication/:contentbasename/`).
-- Fields: `title`, `date`, `weight`, `authors`, `publication_types`
-  (`journal_article` | `report` | ...), `in_print` + `journal` for published
-  work (note: `published` is a reserved Hugo date field, so it is not used),
-  `publication` (venue line, Markdown allowed), `status`, `abstract`,
-  `links` (`name`, `url`), `tags`, optional `related_*`, `see_also`.
-- `data/cv.yaml`: appointments, education, talks, teaching, service,
-  referee list, awards. Rendered by `layouts/bio/list.html` and
-  `layouts/teaching/list.html`.
-- `data/research_areas.json`: homepage accordions; a paper belongs to an area
-  when one of its `tags` is in the area's `tags`.
-- `data/coauthors.json`: People page links, keyed by exact author string.
-  People are discovered automatically from `authors` fields (owner excluded).
-  Presentation B (names-only list) because the owner listed no lab.
+- `content/research/<slug>/index.md`: one folder per paper; folder name is
+  the permanent URL slug (`permalinks: /research/:contentbasename/`).
+- Fields: `title`, `date`, `weight`, `authors`, `publication_types`,
+  `in_print` + `journal` (+ `volume`, `issue`, `pages`) for published work
+  (`published` is a reserved Hugo date field, so it is not used),
+  `publication` (venue, Markdown), `status`, `abstract`, `links`, `tags`
+  (used only for See Also scoring), optional `related_*`, `see_also`.
+- `data/cv.yaml`: appointments, education, talks, teaching, service, referee
+  list, awards (CV and Teaching pages).
+- `data/coauthors.json`: links on co-author names, keyed by exact author string.
 
-## Pages
-- Home (`layouts/index.html`): hero (round photo left, name/title/affiliation,
-  buttons), About (intro, distinct from the bio), research-area accordions
-  (`#research-areas` with `scroll-margin-top`), contact line.
-- Writings (`layouts/publication/list.html`): server-rendered dense citation
-  rows; vanilla-JS tabs (`data-tab`), text search, research-area select, year
-  checkboxes, sort, live count, BibTeX export of visible rows, hash sync
-  (`#tab=...&q=...&area=...&years=...`; a bare `#working-papers` also works).
-- Publication (`layouts/publication/single.html`): breadcrumbs, authors
-  (linked via coauthors.json), venue/status, link buttons, abstract,
-  automatic See Also (`layouts/partials/related_finder.html`).
-- Bio & C.V., People, Teaching, Contact, 404.
+## Pages (owner's requested structure: Home, Research, Teaching, CV)
+- Home (`layouts/index.html`): hero, first-person About, interests, contact.
+- Research (`layouts/research/list.html`): organized after
+  karstenmueller.com/research.html at the owner's request. Section TOC,
+  "Working Papers" then "Publications", descending numbering, co-authors as
+  "with ...", status pill, Abstract/BibTeX toggles (`partials/bibtex.html`),
+  SSRN and publisher links. Each title opens the paper's own page.
+- Paper page (`layouts/research/single.html`): breadcrumbs, abstract, link
+  buttons, automatic See Also (`partials/related_finder.html`), Scholar tags.
+- CV (`layouts/cv/list.html`), Teaching, 404.
+- Look: monospace (Menlo/Monaco/Consolas) throughout, soft off-white page
+  (#f7f7f5), muted NUS navy accent, NUS orange only for thin active states.
 
 ## Rules kept
 - Subpath-safe URLs: `relURL` without a leading slash; `staticrel` shortcode

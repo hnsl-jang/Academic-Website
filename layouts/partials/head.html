@@ -23,4 +23,4 @@
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "Person" "name" site.Params.name "jobTitle" site.Params.role "email" (printf "mailto:%s" site.Params.email) "affiliation" (dict "@type" "Organization" "name" site.Params.institution) "url" site.BaseURL "image" (site.Params.photo | absURL) "isBasedOn" "https://gking.harvard.edu/mysite" | jsonify | safeJS }}</script>
 {{- end }}
 {{- end }}
-{{- if eq .Section "publication" }}{{ if .IsPage }}{{ partial "scholar_meta.html" . }}{{ end }}{{ end }}
+{{- if eq .Section "research" }}{{ if .IsPage }}{{ partial "scholar_meta.html" . }}{{ end }}{{ end }}
