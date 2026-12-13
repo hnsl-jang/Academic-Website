@@ -5,7 +5,7 @@
     <header class="page-header">
       <h1 class="page-title">{{ .Title }}</h1>
       <p class="pub-meta pub-authors">{{ range $i, $a := .Params.authors }}{{ if $i }}{{ if eq (add $i 1) (len $.Params.authors) }}{{ if gt (len $.Params.authors) 2 }},{{ end }} and {{ else }}, {{ end }}{{ end }}{{ with index site.Data.coauthors $a }}<a href="{{ .url }}">{{ $a }}</a>{{ else }}{{ $a }}{{ end }}{{ end }}</p>
-      <p class="pub-meta">{{ with .Params.publication }}<span class="pub-venue">{{ . | markdownify }}</span>{{ end }}{{ with .Params.status }}<span class="pub-status">{{ . }}</span>{{ end }}{{ if .Params.in_print }} <span class="pub-year">&middot; {{ .Date.Format "Jan 2006" }}</span>{{ end }}</p>
+      {{ if .Params.in_print }}<p class="pub-meta">{{ with .Params.publication }}<span class="pub-venue">{{ . | markdownify }}</span>{{ end }} <span class="pub-year">&middot; {{ .Date.Format "Jan 2006" }}</span></p>{{ end }}
       {{- with .Params.links }}
       <div class="hero-actions">
         {{- range $i, $l := . }}<a class="btn{{ if eq $i 0 }} btn-primary{{ end }}" href="{{ if hasPrefix .url "http" }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}">{{ .name }}</a>{{ end }}

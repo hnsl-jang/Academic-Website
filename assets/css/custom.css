@@ -244,17 +244,13 @@ a.chip:hover { color: var(--color-accent); border-color: var(--color-accent); te
 .paper-num { color: var(--color-text-muted); font-weight: 400; display: inline-block; min-width: 2.4em; text-indent: 0; }
 .paper-title a { color: var(--color-text); }
 .paper-title a:hover { color: var(--color-accent); }
-.paper-meta, .paper-venue, .paper-status, .paper-links, .paper-abstract, .paper-bibtex { margin-left: 2.4em; }
+.paper-meta, .paper-venue, .paper-links, .paper-abstract, .paper-bibtex { margin-left: 2.4em; }
 .paper-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .5rem; margin-top: .3rem; font-size: .91rem; color: var(--color-text-muted); }
 .paper-meta .paper-authors:has(+ .paper-year)::after { content: "\00a0\00b7"; opacity: .55; }
 .paper-authors a { color: var(--color-text-muted); text-decoration: underline; text-decoration-color: var(--color-border); text-underline-offset: 2px; }
 .paper-authors a:hover { color: var(--color-accent); text-decoration-color: currentColor; }
 .paper-year { font-weight: 700; white-space: nowrap; }
 .paper-venue { margin-top: .2rem; font-size: .91rem; color: var(--color-text-muted); }
-.paper-status {
-  display: inline-block; margin-top: .45rem; padding: .1rem .6rem; border-radius: 999px;
-  border: 1px solid #f3c48f; background: rgba(239, 124, 0, .07); color: #5a3e1f; font-size: .82rem;
-}
 .paper-links { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin-top: .5rem; }
 .paper-links a, .paper-links button {
   background: none; border: 0; padding: 0; font: inherit; font-size: .87rem; font-weight: 700;
@@ -272,7 +268,7 @@ a.chip:hover { color: var(--color-accent); border-color: var(--color-accent); te
 @media (max-width: 640px) {
   .paper-title { padding-left: 0; text-indent: 0; }
   .paper-num { min-width: 0; }
-  .paper-meta, .paper-venue, .paper-status, .paper-links, .paper-abstract, .paper-bibtex { margin-left: 0; }
+  .paper-meta, .paper-venue, .paper-links, .paper-abstract, .paper-bibtex { margin-left: 0; }
 }
 
 /* ---------- Publication single ---------- */

@@ -31,8 +31,8 @@ date: 2027-01-15
 weight: 10                      # order among working papers (lower = listed first)
 authors: ["Hansol Jang", "Co Author"]
 publication_types: ["report"]   # "journal_article" once it is published
-publication: "*Journal of Accounting Research*"   # optional venue line
-status: "Revise & Resubmit"     # optional; delete when published
+publication: "*Journal of Accounting Research*"   # venue; shown only once in_print is true
+status: "Revise & Resubmit"     # for your records only; not shown on the site
 abstract: "One paragraph."
 links:
   - name: "SSRN"
@@ -48,7 +48,8 @@ tags: ["corporate taxation"]    # matches a research area's tags
 
 **Research page.** Papers are listed in two groups, Working Papers
 (ordered by `weight`) and Publications (newest first), and numbered
-automatically. The status pill combines `status` and `publication`.
+automatically. Working papers show no status or journal; the venue appears
+only for published papers (`in_print: true`).
 `volume`, `issue` and `pages` (published papers) feed the BibTeX entry.
 
 **See Also** links at the bottom of each paper are computed automatically

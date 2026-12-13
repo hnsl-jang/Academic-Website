@@ -1,4 +1,4 @@
 {{- /* One dense citation row body. Context: a publication page. */ -}}
 {{- $owner := site.Params.name -}}
 <span class="pub-authors">{{ range $i, $a := .Params.authors }}{{ if $i }}{{ if eq (add $i 1) (len $.Params.authors) }}{{ if gt (len $.Params.authors) 2 }},{{ end }} and {{ else }}, {{ end }}{{ end }}{{ $a }}{{ end }}</span>{{ if .Params.in_print }} <span class="pub-year">({{ .Date.Format "2006" }})</span>{{ end }}.
-<a class="pub-title" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.publication }}. <span class="pub-venue">{{ . | markdownify }}</span>{{ end }}{{ with .Params.status }}<span class="pub-status">{{ . }}</span>{{ end }}
+<a class="pub-title" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if .Params.in_print }}{{ with .Params.publication }}. <span class="pub-venue">{{ . | markdownify }}</span>{{ end }}{{ end }}

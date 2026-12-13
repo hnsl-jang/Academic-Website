@@ -41,15 +41,15 @@
 - Research (`layouts/research/list.html`): organized after
   karstenmueller.com/research.html at the owner's request. Section TOC,
   "Working Papers" then "Publications", descending numbering, co-authors as
-  "with ...", status pill, Abstract/BibTeX toggles (`partials/bibtex.html`),
+  "with ...", no status labels (removed at the owner's request; `status`
+  and the venue of a working paper stay in front matter but are not shown), Abstract/BibTeX toggles (`partials/bibtex.html`),
   SSRN and publisher links. Each title opens the paper's own page.
 - Paper page (`layouts/research/single.html`): breadcrumbs, abstract, link
   buttons, automatic See Also (`partials/related_finder.html`), Scholar tags.
 - Teaching, 404.
 - Look: Libre Franklin (self-hosted in `static/fonts/`, OFL), near-white page
   (#fcfcfb), NUS Blue #003D7C accent (links, title, 3px strip atop the nav),
-  NUS Orange #EF7C00 only for thin rules (name underline, active nav tab,
-  status pill tint).
+  NUS Orange #EF7C00 only for thin rules (name underline, active nav tab).
 
 ## Rules kept
 - Subpath-safe URLs: `relURL` without a leading slash; `staticrel` shortcode

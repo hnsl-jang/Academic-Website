@@ -10,7 +10,6 @@
     {{- if $p.Params.in_print }}<span class="paper-year">{{ $p.Date.Format "2006" }}</span>{{ end }}
   </div>
   {{- if $p.Params.in_print }}{{ with $p.Params.publication }}<div class="paper-venue">{{ . | markdownify }}</div>{{ end }}{{ end }}
-  {{- with $p.Params.status }}<div class="paper-status">{{ . }}{{ with $p.Params.publication }}, {{ . | markdownify }}{{ end }}</div>{{ end }}
   <div class="paper-links">
     {{- if $p.Params.abstract }}<button type="button" aria-expanded="false" aria-controls="abs-{{ $slug }}" data-toggle>{{ i18n "abstract" }}</button>{{ end }}
     <button type="button" aria-expanded="false" aria-controls="bib-{{ $slug }}" data-toggle>BibTeX</button>
