@@ -14,9 +14,7 @@
   {{- if $p.Params.in_print }}{{ with $p.Params.publication }}<div class="paper-venue">{{ . | markdownify }}</div>{{ end }}{{ end }}
   <div class="paper-links">
     {{- if $p.Params.abstract }}<button type="button" aria-expanded="false" aria-controls="abs-{{ $slug }}" data-toggle>{{ i18n "abstract" }}</button>{{ end }}
-    <button type="button" aria-expanded="false" aria-controls="bib-{{ $slug }}" data-toggle>BibTeX</button>
     {{- range $p.Params.links }}<a href="{{ if hasPrefix .url "http" }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}">{{ .name }}</a>{{ end }}
   </div>
   {{- with $p.Params.abstract }}<div class="paper-abstract" id="abs-{{ $slug }}" hidden>{{ . | markdownify }}</div>{{ end }}
-  <div class="paper-bibtex" id="bib-{{ $slug }}" hidden><button type="button" class="copy-btn" data-copy>Copy</button><pre>{{ partial "bibtex.html" $p }}</pre></div>
 </article>

@@ -28,9 +28,6 @@
   document.querySelectorAll('[data-toggle]').forEach(function(b){
     b.addEventListener('click',function(){var el=document.getElementById(b.getAttribute('aria-controls'));var open=b.getAttribute('aria-expanded')!=='true';
       b.setAttribute('aria-expanded',open?'true':'false');el.hidden=!open;});});
-  document.querySelectorAll('[data-copy]').forEach(function(b){
-    b.addEventListener('click',function(){var t=b.parentNode.querySelector('pre').textContent;
-      (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1500);},function(){b.textContent='Select and copy';});});});
   if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t&&t.classList.contains('paper')){var a=t.querySelector('[aria-controls^="abs-"]');if(a)a.click();}}
 })();
 </script>

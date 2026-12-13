@@ -42,7 +42,7 @@
   karstenmueller.com/research.html at the owner's request. Section TOC,
   "Working Papers" then "Publications", descending numbering, co-authors as
   "with ...", no status labels (removed at the owner's request; `status`
-  and the venue of a working paper stay in front matter but are not shown), Abstract/BibTeX toggles (`partials/bibtex.html`),
+  and the venue of a working paper stay in front matter but are not shown), Abstract toggle (BibTeX removed at the owner's request),
   SSRN and publisher links. A title links to the paper's own page only when the paper has an SSRN link
   (owner request); other titles are plain text.
 - Paper page (`layouts/research/single.html`): breadcrumbs, abstract, link

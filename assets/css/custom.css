@@ -244,7 +244,7 @@ a.chip:hover { color: var(--color-accent); border-color: var(--color-accent); te
 .paper-num { color: var(--color-text-muted); font-weight: 400; display: inline-block; min-width: 2.4em; text-indent: 0; }
 .paper-title a { color: var(--color-text); }
 .paper-title a:hover { color: var(--color-accent); }
-.paper-meta, .paper-venue, .paper-links, .paper-abstract, .paper-bibtex { margin-left: 2.4em; }
+.paper-meta, .paper-venue, .paper-links, .paper-abstract { margin-left: 2.4em; }
 .paper-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .5rem; margin-top: .3rem; font-size: .91rem; color: var(--color-text-muted); }
 .paper-meta .paper-authors:has(+ .paper-year)::after { content: "\00a0\00b7"; opacity: .55; }
 .paper-authors a { color: var(--color-text-muted); text-decoration: underline; text-decoration-color: var(--color-border); text-underline-offset: 2px; }
@@ -261,14 +261,10 @@ a.chip:hover { color: var(--color-accent); border-color: var(--color-accent); te
 .paper-links a:hover, .paper-links button:hover { color: var(--color-link-hover); text-decoration: underline; }
 .paper-abstract { margin-top: .65rem; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--color-border); font-size: .96rem; line-height: 1.7; }
 .paper-abstract p { margin: 0; }
-.paper-bibtex { position: relative; margin-top: .65rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); }
-.paper-bibtex pre { margin: 0; padding: .8rem 1rem; overflow-x: auto; font-size: .78rem; line-height: 1.5; }
-.copy-btn { position: absolute; top: .4rem; right: .4rem; font: inherit; font-size: .72rem; padding: .15rem .5rem; border: 1px solid var(--color-border); background: var(--color-bg); color: var(--color-text-muted); border-radius: var(--radius); cursor: pointer; }
-.copy-btn:hover { color: var(--color-accent); border-color: var(--color-accent); }
 @media (max-width: 640px) {
   .paper-title { padding-left: 0; text-indent: 0; }
   .paper-num { min-width: 0; }
-  .paper-meta, .paper-venue, .paper-links, .paper-abstract, .paper-bibtex { margin-left: 0; }
+  .paper-meta, .paper-venue, .paper-links, .paper-abstract { margin-left: 0; }
 }
 
 /* ---------- Publication single ---------- */

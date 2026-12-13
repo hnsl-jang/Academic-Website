@@ -5,7 +5,7 @@
 ## Key pages
 
 - [Home](https://hnsl-jang.github.io/Academic-Website/): about and contact (hjang@nus.edu.sg)
-- [Research](https://hnsl-jang.github.io/Academic-Website/research/): working papers and publications, with abstracts and BibTeX
+- [Research](https://hnsl-jang.github.io/Academic-Website/research/): working papers and publications, with abstracts
 - [Teaching](https://hnsl-jang.github.io/Academic-Website/teaching/)
 - [CV (PDF)](https://hnsl-jang.github.io/Academic-Website/files/cv.pdf)
 - [NUS faculty profile](https://discovery.nus.edu.sg/20465-hansol-jang)

@@ -18,8 +18,6 @@
   translation: "Abstract"
 - id: view_all
   translation: "View all"
-- id: download_bib
-  translation: "Download citations (BibTeX)"
 - id: search
   translation: "Search"
 - id: reset

@@ -50,7 +50,7 @@ tags: ["corporate taxation"]    # matches a research area's tags
 (ordered by `weight`) and Publications (newest first), and numbered
 automatically. Working papers show no status or journal; the venue appears
 only for published papers (`in_print: true`).
-`volume`, `issue` and `pages` (published papers) feed the BibTeX entry.
+`volume`, `issue` and `pages` (published papers) feed the Google Scholar citation tags on the paper page.
 
 **See Also** links at the bottom of each paper are computed automatically
 from shared title words, co-authors, and tags. To force a link, add
