@@ -1,4 +1,8 @@
 ---
+# HIDDEN for now (no SSRN link yet). Delete these 4 lines to show the paper again.
+build:
+  list: never
+  render: never
 title: "From Cayman to Main Street: Offshore Accounts and Bank Balance Sheet Effects"
 date: 2026-01-01
 weight: 5

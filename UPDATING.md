@@ -73,6 +73,14 @@ The site has no footer, so `params.mysite.credit` does nothing. In
 `hugo.yaml`, `params.mysite.discovery` (invisible generator tag and
 search-engine data, currently on).
 
+## Hide or show a paper
+
+Six papers without an SSRN link are hidden for now: their `index.md` starts
+with a commented `build:` block (`list: never`, `render: never`), so they
+appear nowhere on the site (not the Research list, paper pages, See Also,
+search or sitemap). Delete those four lines to show a paper again; add them
+to hide one. The file and abstract stay in the repository.
+
 ## Colour photo instead of black and white
 
 Delete `filter: grayscale(1) contrast(1.06);` from the `.home-photo` rule

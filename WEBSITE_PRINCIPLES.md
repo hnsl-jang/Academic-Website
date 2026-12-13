@@ -52,6 +52,9 @@
   (#fcfcfb), NUS Blue #003D7C accent (links, title, 3px strip atop the nav),
   NUS Orange #EF7C00 only for thin rules (name underline, active nav tab).
 
+- Hidden papers: front matter `build: {list: never, render: never}` keeps a
+  paper out of every output (currently the six without SSRN links).
+
 ## Rules kept
 - Subpath-safe URLs: `relURL` without a leading slash; `staticrel` shortcode
   for content; `links.url` never begins with `/`.
