@@ -45,7 +45,7 @@
 - Subpath-safe URLs: `relURL` without a leading slash; `staticrel` shortcode
   for content; `links.url` never begins with `/`.
 - One look for every visitor (no dark mode); palette tokens in `custom.css`
-  (`--color-*`): warm paper background from the reference, muted NUS navy
+  (`--color-*`): soft off-white page, muted NUS navy
   accent, NUS orange only as thin active-state rules.
 - `params.mysite.credit` (false, per the owner's form) gates the footer
   credit; `params.mysite.discovery` (true) gates the generator meta tag and
