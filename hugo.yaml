@@ -31,7 +31,7 @@ params:
     design:
       source: "reference site"
       reference: "https://katalinatoth.github.io/katalinatoth/"
-      note: "Design quest skipped: the owner supplied a reference site. Owner revisions (Dec 2026): Libre Franklin (self-hosted), near-white page, NUS Blue #003D7C and NUS Orange #EF7C00, black-and-white portrait, no footer, CV tab opens the PDF, homepage intro and research page organized like karstenmueller.com/research.html."
+      note: "Design quest skipped: the owner supplied a reference site. Owner revisions (Dec 2026): Libre Franklin (self-hosted), near-white page, NUS Blue #003D7C and NUS Orange #EF7C00, no footer, CV tab opens the PDF, homepage intro and research page organized like karstenmueller.com/research.html."
 
 permalinks:
   research: /research/:contentbasename/

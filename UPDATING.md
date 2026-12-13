@@ -88,10 +88,11 @@ appear nowhere on the site (not the Research list, paper pages, See Also,
 search or sitemap). Delete those four lines to show a paper again; add them
 to hide one. The file and abstract stay in the repository.
 
-## Colour photo instead of black and white
+## Black-and-white photo
 
-Delete `filter: grayscale(1) contrast(1.06);` from the `.home-photo` rule
-in `assets/css/custom.css`.
+The photo shows in colour. For black and white, add
+`filter: grayscale(1) contrast(1.06);` to the `.home-photo` rule in
+`assets/css/custom.css`.
 
 ## Publishing (currently manual)
 

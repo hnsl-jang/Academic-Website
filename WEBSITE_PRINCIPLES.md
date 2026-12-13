@@ -34,7 +34,7 @@
   (a direct link to the PDF) is hidden for now: its menu entry is commented
   out in `hugo.yaml` and the PDF sits unpublished in `hidden/cv.pdf`.
 - Home (`layouts/index.html`): after karstenmueller.com/index.html: square photo,
-  black-and-white photo (CSS `filter: grayscale`), name with a short NUS
+  colour photo, name with a short NUS
   Orange rule, title / school / university on three lines, one-sentence
   research focus (`content/_index.md`), then a hairline, email, office
   address and pill links to NUS profile, Google Scholar, LinkedIn (no phone,
