@@ -77,6 +77,15 @@ search-engine data, currently on).
 Delete `filter: grayscale(1) contrast(1.06);` from the `.home-photo` rule
 in `assets/css/custom.css`.
 
+## Publishing (currently manual)
+
+The site is not live yet. The publishing workflow
+(`.github/workflows/deploy.yml`) runs only when started by hand: GitHub ->
+Actions -> Deploy Hugo site to Pages -> Run workflow. To launch: make the
+repository public, set Settings -> Pages -> Source to "GitHub Actions", run
+the workflow, and optionally restore the `push` trigger (see the comment at
+the top of the workflow file).
+
 ## Preview locally (optional)
 
 With Hugo installed (`brew install hugo`), run `hugo server` in this

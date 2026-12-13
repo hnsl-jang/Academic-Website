@@ -1,8 +1,11 @@
 name: Deploy Hugo site to Pages
 
+# Manual only until launch: run it from the Actions tab ("Run workflow").
+# On launch day, add back under "on:" the two lines
+#   push:
+#     branches: ["main"]
+# so every later upload publishes automatically.
 on:
-  push:
-    branches: ["main"]
   workflow_dispatch:
 
 permissions:
