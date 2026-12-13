@@ -1,0 +1,67 @@
+baseURL: "https://hnsl-jang.github.io/Academic-Website/"
+title: "Hansol Jang"
+languageCode: en-us
+enableRobotsTXT: true
+disableKinds: [taxonomy, term, RSS]
+
+outputs:
+  home: [HTML]
+  section: [HTML]
+
+params:
+  name: "Hansol Jang"
+  role: "Assistant Professor of Accounting"
+  department: "NUS Business School"
+  institution: "National University of Singapore"
+  email: "hjang@nus.edu.sg"
+  phone: "+65 6516 3024"
+  address:
+    - "NUS Business School"
+    - "BIZ1 07-06, 15 Kent Ridge Drive"
+    - "Singapore 119245"
+  photo: "images/hansol-jang.jpg"
+  cv: "files/cv.pdf"
+  nus_profile: "https://discovery.nus.edu.sg/20465-hansol-jang"
+  orcid: "0000-0002-0195-4725"
+  description: "Hansol Jang, Assistant Professor of Accounting at the National University of Singapore. Research on individual and corporate taxation and financial intermediaries."
+  mysite:
+    credit: false        # "Footer credit" box unchecked on the information form
+    discovery: true      # "Invisible marker" box checked on the information form
+    design:
+      source: "reference site"
+      reference: "https://katalinatoth.github.io/katalinatoth/"
+      note: "Design quest skipped: the owner supplied a reference site. Palette keeps the reference's warm paper tones with a muted NUS-navy accent and a thin NUS-orange highlight."
+
+permalinks:
+  publication: /publication/:contentbasename/
+
+menus:
+  main:
+    - name: Bio & C.V.
+      url: /bio/
+      weight: 10
+    - name: Writings
+      url: /publication/
+      weight: 20
+    - name: Research Areas
+      url: "/#research-areas"
+      weight: 30
+    - name: People
+      url: /authors/
+      weight: 50
+    - name: Teaching
+      url: /teaching/
+      weight: 60
+    - name: Contact
+      url: /contact/
+      weight: 70
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+
+minify:
+  tdewolff:
+    html:
+      keepComments: false

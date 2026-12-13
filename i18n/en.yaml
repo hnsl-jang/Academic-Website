@@ -1,0 +1,26 @@
+- id: btn_cv
+  translation: "Curriculum Vitae"
+- id: btn_email
+  translation: "Email"
+- id: btn_bio
+  translation: "Bio & C.V."
+- id: btn_writings
+  translation: "All writings"
+- id: link_publisher
+  translation: "Publisher's Version"
+- id: link_ssrn
+  translation: "SSRN"
+- id: link_pdf
+  translation: "Article (PDF)"
+- id: see_also
+  translation: "See Also"
+- id: abstract
+  translation: "Abstract"
+- id: view_all
+  translation: "View all"
+- id: download_bib
+  translation: "Download citations (BibTeX)"
+- id: search
+  translation: "Search"
+- id: reset
+  translation: "Reset"

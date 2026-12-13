@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="{{ site.LanguageCode | default "en" }}">
+<head>
+{{ partial "head.html" . }}
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+{{ partial "navbar.html" . }}
+<main id="main-content" tabindex="-1">
+{{ block "main" . }}{{ end }}
+</main>
+{{ partial "site_footer.html" . }}
+{{ partial "search-modal.html" . }}
+</body>
+</html>

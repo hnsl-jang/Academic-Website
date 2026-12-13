@@ -1,0 +1,22 @@
+{
+  "areas": [
+    {
+      "id": "corporate-taxation",
+      "name": "Corporate Taxation",
+      "summary": "How corporate tax policy shapes investment, payout, sourcing, and tax planning, including spillovers to competitors and suppliers.",
+      "tags": ["corporate taxation"]
+    },
+    {
+      "id": "individual-taxation",
+      "name": "Individual Taxation",
+      "summary": "Personal tax incentives of executives, insiders, and households, from charitable giving and stock gifts to offshore accounts.",
+      "tags": ["individual taxation"]
+    },
+    {
+      "id": "financial-intermediaries",
+      "name": "Banks and Financial Intermediaries",
+      "summary": "How banks and broker-dealers transmit, respond to, and police tax-motivated behavior.",
+      "tags": ["financial intermediaries"]
+    }
+  ]
+}

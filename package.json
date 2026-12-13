@@ -1,0 +1,10 @@
+{
+  "name": "hansol-jang-site",
+  "private": true,
+  "scripts": {
+    "build": "hugo --gc --minify && npx pagefind --site public"
+  },
+  "devDependencies": {
+    "pagefind": "^1.5"
+  }
+}

@@ -1,0 +1,13 @@
+# Hansol Jang
+
+> Hansol Jang is an Assistant Professor of Accounting at NUS Business School, National University of Singapore. Research areas: corporate taxation, individual taxation, and banks and financial intermediaries. Ph.D. in Accounting, University of Illinois at Urbana-Champaign (2020).
+
+## Key pages
+
+- [Bio & C.V.](https://hnsl-jang.github.io/Academic-Website/bio/): biography, appointments, education, presentations, service, awards
+- [Curriculum vitae (PDF)](https://hnsl-jang.github.io/Academic-Website/files/cv.pdf)
+- [Writings](https://hnsl-jang.github.io/Academic-Website/publication/): published articles and working papers, with abstracts
+- [People](https://hnsl-jang.github.io/Academic-Website/authors/): co-authors
+- [Teaching](https://hnsl-jang.github.io/Academic-Website/teaching/)
+- [Contact](https://hnsl-jang.github.io/Academic-Website/contact/): hjang@nus.edu.sg
+- [NUS faculty profile](https://discovery.nus.edu.sg/20465-hansol-jang)

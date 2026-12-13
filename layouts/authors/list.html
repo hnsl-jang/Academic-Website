@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{- /* People: co-authors discovered from every publication's authors list,
+       linked via data/coauthors.json (names only, no labels). */ -}}
+{{- $owner := site.Params.name -}}
+{{- $names := slice -}}
+{{- range where site.RegularPages "Section" "in" (slice "publication" "talk" "software") }}{{ range .Params.authors }}{{ if ne . $owner }}{{ $names = $names | append . }}{{ end }}{{ end }}{{ end -}}
+{{- $names = uniq $names -}}
+{{- $sorted := slice }}{{ range $names }}{{ $sorted = $sorted | append (dict "name" . "key" (printf "%s %s" (lower (index (last 1 (split . " ")) 0)) (lower .))) }}{{ end -}}
+<div class="content">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="{{ site.Home.RelPermalink }}">Home</a></li><li aria-current="page">{{ .Title }}</li></ol></nav>
+  <header class="page-header"><h1 class="page-title">{{ .Title }}</h1>{{ with .Params.subtitle }}<p class="page-lede">{{ . }}</p>{{ end }}</header>
+  <ul class="people-list">
+    {{- range sort $sorted "key" }}
+    {{- $n := .name }}
+    <li>{{ with index site.Data.coauthors $n }}<a href="{{ .url }}">{{ $n }}</a>{{ else }}{{ $n }}{{ end }}</li>
+    {{- end }}
+  </ul>
+</div>
+{{ end }}

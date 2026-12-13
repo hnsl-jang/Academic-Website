@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="content">
+  <header class="page-header"><h1 class="page-title">Page not found</h1>
+  <p class="page-lede">The page you were looking for has moved or no longer exists.</p></header>
+  <div class="hero-actions">
+    <button class="btn btn-primary" type="button" data-search-open>Search the site</button>
+    <a class="btn" href="{{ site.Home.RelPermalink }}">Home</a>
+    <a class="btn" href="{{ "publication/" | relURL }}">Writings</a>
+  </div>
+</div>
+{{ end }}

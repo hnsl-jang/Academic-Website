@@ -1,0 +1,24 @@
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="nav-brand" href="{{ site.Home.RelPermalink }}">{{ site.Params.name }}</a>
+    <ul class="nav-links" id="nav-links">
+      {{- $cur := . }}
+      {{- range site.Menus.main }}
+      {{- $u := .URL }}
+      {{- $active := or (eq $u $cur.RelPermalink) (and $cur.IsPage (eq $u (printf "%s%s/" site.Home.RelPermalink $cur.Section))) }}
+      <li><a href="{{ $u }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+      {{- end }}
+    </ul>
+    <button class="nav-search" type="button" aria-label="Search the site (Ctrl+K)" data-search-open>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</nav>
+<script>
+(function(){var b=document.querySelector('.nav-toggle'),l=document.getElementById('nav-links');if(!b||!l)return;
+b.addEventListener('click',function(){var o=l.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');});
+l.addEventListener('click',function(e){if(e.target.tagName==='A'){l.classList.remove('open');b.setAttribute('aria-expanded','false');}});})();
+</script>

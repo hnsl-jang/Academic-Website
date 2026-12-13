@@ -1,0 +1,18 @@
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>&copy; {{ now.Year }} {{ site.Params.name }}</span>
+    <span class="footer-sep" aria-hidden="true">&middot;</span>
+    <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
+    <span class="footer-sep" aria-hidden="true">&middot;</span>
+    <nav aria-label="Footer">
+      <ul class="footer-nav">
+        {{- range site.Menus.main }}
+        <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+    {{- if ne site.Params.mysite.credit false }}
+    <span class="footer-credit">Created using <a href="https://garyking.org/mysite">GaryKing.org/mysite</a></span>
+    {{- end }}
+  </div>
+</footer>

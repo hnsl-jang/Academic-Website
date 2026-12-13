@@ -1,0 +1,4 @@
+{{- $t := .Params.publication_types | default slice -}}
+{{- $l := "Paper" -}}
+{{- if in $t "book" }}{{ $l = "Book" }}{{ else if in $t "data" }}{{ $l = "Dataset" }}{{ else if in $t "software" }}{{ $l = "Software" }}{{ else if in $t "patent" }}{{ $l = "Patent" }}{{ else if in $t "court_brief" }}{{ $l = "Court Brief" }}{{ else if or (in $t "presentation") (eq .Section "talk") }}{{ $l = "Presentation" }}{{ else if eq .Section "software" }}{{ $l = "Software" }}{{ end -}}
+{{- return $l -}}
