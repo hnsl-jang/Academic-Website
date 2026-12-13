@@ -14,7 +14,6 @@ params:
   department: "NUS Business School"
   institution: "National University of Singapore"
   email: "hjang@nus.edu.sg"
-  phone: "+65 6516 3024"
   address:
     - "NUS Business School"
     - "BIZ1 07-06, 15 Kent Ridge Drive"
@@ -23,10 +22,8 @@ params:
   cv: "files/cv.pdf"
   nus_profile: "https://discovery.nus.edu.sg/20465-hansol-jang"
   orcid: "0000-0002-0195-4725"
-  interests:
-    - "Corporate taxation"
-    - "Individual taxation"
-    - "Banks and financial intermediaries"
+  scholar: "https://scholar.google.com/citations?user=bM7xgfQAAAAJ&hl=en"
+  linkedin: "https://www.linkedin.com/in/hansol-jang-3b6127b4"
   description: "Hansol Jang, Assistant Professor of Accounting at the National University of Singapore. Research on individual and corporate taxation and financial intermediaries."
   mysite:
     credit: false        # "Footer credit" box unchecked on the information form
@@ -34,7 +31,7 @@ params:
     design:
       source: "reference site"
       reference: "https://katalinatoth.github.io/katalinatoth/"
-      note: "Design quest skipped: the owner supplied a reference site. Owner revisions (Dec 2026): monospace type (Menlo/Monaco/Consolas), soft off-white page, research page organized like karstenmueller.com/research.html."
+      note: "Design quest skipped: the owner supplied a reference site. Owner revisions (Dec 2026): Libre Franklin (self-hosted), near-white page, homepage intro and research page organized like karstenmueller.com/research.html."
 
 permalinks:
   research: /research/:contentbasename/

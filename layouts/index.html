@@ -1,41 +1,27 @@
 {{ define "main" }}
-<div class="content">
-  <header class="hero" id="top">
-    <div class="hero-grid">
-      <img class="hero-photo" src="{{ site.Params.photo | relURL }}" alt="Portrait of {{ site.Params.name }}, {{ site.Params.institution }}" width="190" height="190" fetchpriority="high">
-      <div class="hero-text">
-        <h1 class="hero-name">{{ site.Params.name }}</h1>
-        <p class="hero-role">{{ site.Params.role }}</p>
-        <p class="hero-affil">{{ site.Params.department }}, {{ site.Params.institution }}</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="{{ "research/" | relURL }}">Research</a>
-          <a class="btn" href="{{ site.Params.cv | relURL }}">CV (PDF)</a>
-          <a class="btn" href="mailto:{{ site.Params.email }}">{{ i18n "btn_email" }}</a>
+<div class="content home">
+  <div class="home-grid">
+    <img class="home-photo" src="{{ site.Params.photo | relURL }}" alt="Portrait of {{ site.Params.name }}, {{ site.Params.institution }}" width="360" height="360" fetchpriority="high">
+    <div class="home-info">
+      <h1 class="home-name">{{ site.Params.name }}</h1>
+      <p class="position"><strong>{{ site.Params.role }}</strong>, {{ site.Params.department }}, {{ site.Params.institution }}</p>
+      <div class="research-summary">{{ .Content }}</div>
+      <div class="about-card">
+        <div>
+          <h2>Contact</h2>
+          <p class="contact"><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a><br>{{ delimit site.Params.address "<br>" | safeHTML }}</p>
+        </div>
+        <div>
+          <h2>Profiles</h2>
+          <ul class="home-links">
+            <li><a href="{{ site.Params.nus_profile }}">NUS Faculty Profile</a></li>
+            <li><a href="{{ site.Params.scholar }}">Google Scholar</a></li>
+            <li><a href="{{ site.Params.linkedin }}">LinkedIn</a></li>
+            <li><a href="{{ site.Params.cv | relURL }}">Curriculum Vitae</a></li>
+          </ul>
         </div>
       </div>
     </div>
-  </header>
-
-  <section class="section" id="about" aria-labelledby="about-h">
-    <h2 class="section-title" id="about-h">About</h2>
-    <div class="prose intro">{{ .Content }}</div>
-    <ul class="interests" aria-label="Research interests">
-      {{- range site.Params.interests }}<li><span>{{ . }}</span></li>{{ end }}
-    </ul>
-  </section>
-
-  <section class="section" id="contact" aria-labelledby="contact-h">
-    <h2 class="section-title" id="contact-h">Contact</h2>
-    <dl class="contact-grid">
-      <div>
-        <dt>Email</dt><dd><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></dd>
-        <dt>Office</dt><dd>{{ delimit site.Params.address "<br>" | safeHTML }}</dd>
-      </div>
-      <div>
-        <dt>Phone</dt><dd><a href="tel:{{ replace site.Params.phone " " "" }}">{{ site.Params.phone }}</a></dd>
-        <dt>Profiles</dt><dd><a href="{{ site.Params.nus_profile }}">NUS faculty profile</a><br><a href="https://orcid.org/{{ site.Params.orcid }}">ORCID</a></dd>
-      </div>
-    </dl>
-  </section>
+  </div>
 </div>
 {{ end }}

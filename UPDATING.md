@@ -9,9 +9,9 @@ within a couple of minutes. You never need to run anything yourself.
 
 | To change...                         | Edit this file                                  |
 |--------------------------------------|-------------------------------------------------|
-| Homepage "About" text (first person) | `content/_index.md`                             |
+| Homepage research-focus sentence     | `content/_index.md`                             |
 | Appointments, education, talks, service, referee list, awards, courses | `data/cv.yaml` |
-| Name, title, email, phone, address, research interests | `hugo.yaml` (under `params:`) |
+| Name, title, email, address, NUS / Google Scholar / LinkedIn links | `hugo.yaml` (under `params:`) |
 | Links on co-author names (Research page) | `data/coauthors.json`                       |
 | The downloadable C.V.                | replace `static/files/cv.pdf` (keep the name)   |
 | Your photo                           | replace `static/images/hansol-jang.jpg`         |

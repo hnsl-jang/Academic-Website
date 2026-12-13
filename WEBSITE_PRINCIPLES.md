@@ -29,7 +29,9 @@
 - `data/coauthors.json`: links on co-author names, keyed by exact author string.
 
 ## Pages (owner's requested structure: Home, Research, Teaching, CV)
-- Home (`layouts/index.html`): hero, first-person About, interests, contact.
+- Home (`layouts/index.html`): after karstenmueller.com/index.html: square photo,
+  name, bold title with institution, one-sentence research focus
+  (`content/_index.md`), Contact and Profiles blocks (no phone, by request).
 - Research (`layouts/research/list.html`): organized after
   karstenmueller.com/research.html at the owner's request. Section TOC,
   "Working Papers" then "Publications", descending numbering, co-authors as
@@ -38,8 +40,8 @@
 - Paper page (`layouts/research/single.html`): breadcrumbs, abstract, link
   buttons, automatic See Also (`partials/related_finder.html`), Scholar tags.
 - CV (`layouts/cv/list.html`), Teaching, 404.
-- Look: monospace (Menlo/Monaco/Consolas) throughout, soft off-white page
-  (#f7f7f5), muted NUS navy accent, NUS orange only for thin active states.
+- Look: Libre Franklin (self-hosted in `static/fonts/`, OFL), near-white page
+  (#fcfcfb), muted NUS navy accent, NUS orange only for thin active states.
 
 ## Rules kept
 - Subpath-safe URLs: `relURL` without a leading slash; `staticrel` shortcode
