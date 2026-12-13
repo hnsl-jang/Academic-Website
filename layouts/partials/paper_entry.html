@@ -3,8 +3,10 @@
 {{- $owner := site.Params.name -}}
 {{- $co := slice }}{{ range $p.Params.authors }}{{ if ne . $owner }}{{ $co = $co | append . }}{{ end }}{{ end -}}
 {{- $slug := path.Base (path.Dir $p.File.Path) -}}
+{{- /* Titles link to the paper page only for papers on SSRN (owner request). */ -}}
+{{- $onSSRN := false }}{{ range $p.Params.links }}{{ if in (lower .url) "ssrn.com" }}{{ $onSSRN = true }}{{ end }}{{ end -}}
 <article class="paper" id="{{ $slug }}">
-  <h3 class="paper-title"><span class="paper-num">{{ .n }}.</span> <a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+  <h3 class="paper-title"><span class="paper-num">{{ .n }}.</span> {{ if $onSSRN }}<a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ else }}<span class="paper-title-text">{{ $p.Title }}</span>{{ end }}</h3>
   <div class="paper-meta">
     {{- if $co }}<span class="paper-authors">with {{ range $i, $a := $co }}{{ if $i }}{{ if eq (add $i 1) (len $co) }}{{ if gt (len $co) 2 }},{{ end }} and {{ else }}, {{ end }}{{ end }}{{ with index site.Data.coauthors $a }}<a href="{{ .url }}">{{ $a }}</a>{{ else }}{{ $a }}{{ end }}{{ end }}</span>{{ else }}<span class="paper-authors">Solo-authored</span>{{ end }}
     {{- if $p.Params.in_print }}<span class="paper-year">{{ $p.Date.Format "2006" }}</span>{{ end }}

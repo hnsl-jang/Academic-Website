@@ -43,7 +43,8 @@
   "Working Papers" then "Publications", descending numbering, co-authors as
   "with ...", no status labels (removed at the owner's request; `status`
   and the venue of a working paper stay in front matter but are not shown), Abstract/BibTeX toggles (`partials/bibtex.html`),
-  SSRN and publisher links. Each title opens the paper's own page.
+  SSRN and publisher links. A title links to the paper's own page only when the paper has an SSRN link
+  (owner request); other titles are plain text.
 - Paper page (`layouts/research/single.html`): breadcrumbs, abstract, link
   buttons, automatic See Also (`partials/related_finder.html`), Scholar tags.
 - Teaching, 404.
