@@ -12,7 +12,7 @@
   (`layouts/partials/search-modal.html`) lazy-loads
   `pagefind/pagefind.js` via `relURL` on first open and falls back to a
   Google `site:` search if the index is missing (e.g., local preview).
-- **GitHub Pages project site** at `https://hnsl-jang.github.io/Academic-Website/`.
+- **GitHub Pages project site** served at the custom domain `https://hansol-jang.com/` (set in the repo's Pages settings; DNS at Squarespace: apex A records to GitHub Pages IPs, www CNAME to hnsl-jang.github.io). baseURL matches it.
   `baseURL` in `hugo.yaml` is the single source of the public URL; CI never
   overrides it.
 

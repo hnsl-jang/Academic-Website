@@ -105,5 +105,5 @@ the top of the workflow file).
 ## Preview locally (optional)
 
 With Hugo installed (`brew install hugo`), run `hugo server` in this
-folder and open http://localhost:1313/Academic-Website/.
+folder and open http://localhost:1313/.
 Site search works only on the published site.
