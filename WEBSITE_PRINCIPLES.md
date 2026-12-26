@@ -54,7 +54,10 @@
   NUS Orange #EF7C00 only for thin rules (name underline, active nav tab).
 
 - Hidden papers: front matter `build: {list: never, render: never}` keeps a
-  paper out of every output (currently the six without SSRN links).
+  paper out of every output (currently four without SSRN links).
+- `note: "Draft Completed"` (owner request) replaces the Abstract and SSRN
+  links for listed papers not yet online; these use `list: local`,
+  `render: never`, so they have no page of their own.
 
 ## Rules kept
 - Subpath-safe URLs: `relURL` without a leading slash; `staticrel` shortcode

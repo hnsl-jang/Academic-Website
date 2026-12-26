@@ -256,6 +256,7 @@ a.chip:hover { color: var(--color-accent); border-color: var(--color-accent); te
   background: none; border: 0; padding: 0; font: inherit; font-size: .87rem; font-weight: 700;
   color: var(--color-accent); cursor: pointer;
 }
+.paper-note { font-size: .87rem; font-weight: 700; color: var(--color-text-muted); }
 .paper-links button::after { content: " +"; font-weight: 400; }
 .paper-links button[aria-expanded="true"]::after { content: " \2212"; }
 .paper-links a:hover, .paper-links button:hover { color: var(--color-link-hover); text-decoration: underline; }

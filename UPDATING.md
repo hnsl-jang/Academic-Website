@@ -82,11 +82,19 @@ commented CV lines under `menus` in `hugo.yaml`.
 
 ## Hide or show a paper
 
-Six papers without an SSRN link are hidden for now: their `index.md` starts
+Four papers without an SSRN link are hidden for now: their `index.md` starts
 with a commented `build:` block (`list: never`, `render: never`), so they
 appear nowhere on the site (not the Research list, paper pages, See Also,
 search or sitemap). Delete those four lines to show a paper again; add them
 to hide one. The file and abstract stay in the repository.
+
+## Papers marked "Draft Completed"
+
+A paper that is not online yet can be listed with a short note in place of the
+Abstract and SSRN links: put `note: "Draft Completed"` and a `build:` block
+with `list: local`, `render: never` in its `index.md` (see
+`content/research/from-cayman-to-main-street/index.md`). Once it is on SSRN,
+delete the `note:` line and the `build:` block, and add `links:`.
 
 ## Black-and-white photo
 

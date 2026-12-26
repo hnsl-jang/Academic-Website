@@ -13,8 +13,10 @@
   </div>
   {{- if $p.Params.in_print }}{{ with $p.Params.publication }}<div class="paper-venue">{{ . | markdownify }}</div>{{ end }}{{ end }}
   <div class="paper-links">
+    {{- with $p.Params.note }}<span class="paper-note">{{ . }}</span>{{ else }}
     {{- if $p.Params.abstract }}<button type="button" aria-expanded="false" aria-controls="abs-{{ $slug }}" data-toggle>{{ i18n "abstract" }}</button>{{ end }}
     {{- range $p.Params.links }}<a href="{{ if hasPrefix .url "http" }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}">{{ .name }}</a>{{ end }}
+    {{- end }}
   </div>
-  {{- with $p.Params.abstract }}<div class="paper-abstract" id="abs-{{ $slug }}" hidden>{{ . | markdownify }}</div>{{ end }}
+  {{- if not $p.Params.note }}{{ with $p.Params.abstract }}<div class="paper-abstract" id="abs-{{ $slug }}" hidden>{{ . | markdownify }}</div>{{ end }}{{ end }}
 </article>
